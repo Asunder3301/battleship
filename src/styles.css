@@ -32,7 +32,12 @@ body {
   gap: 1px;
   width: 100%;
   max-width: 50%;
-  grid-template: repeat(10, 1fr) / repeat(10, 1fr);
+  grid-template: repeat(11, 1fr) / repeat(11, 1fr);
+}
+
+.coordinate {
+  justify-self: center;
+  align-self: center;
 }
 
 .square {
