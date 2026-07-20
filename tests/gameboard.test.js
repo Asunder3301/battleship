@@ -73,6 +73,9 @@ describe("Determine Whether a Ship Has Been Hit", () => {
     //Verify ship state change
     expect(gameboard.ships[0].ship.damage).toBe(1);
     expect(gameboard.ships[1].ship.damage).toBe(1);
+
+    //Verify successful shots are not tracked
+    expect(gameboard.missedShots.has("A1")).toBeFalsy();
   });
 
   test("unsuccessful attacks on differently orientated and sized ships", () => {
@@ -87,5 +90,11 @@ describe("Determine Whether a Ship Has Been Hit", () => {
     //Verify ship state did not change
     expect(gameboard.ships[0].ship.damage).toBe(0);
     expect(gameboard.ships[1].ship.damage).toBe(0);
+
+    //Check the total amount of missed shots
+    expect(gameboard.missedShots.size).toBe(2);
+
+    //Verify unsuccessful shots are tracked
+    expect(gameboard.missedShots.has("F1")).toBeTruthy();
   });
 });
