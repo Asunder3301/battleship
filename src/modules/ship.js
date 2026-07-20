@@ -4,4 +4,8 @@ export class Ship {
     this.damage = 0;
     this.sunk = false;
   }
+
+  hit() {
+    this.damage++;
+  }
 }
