@@ -3,6 +3,7 @@ import { Ship } from "./ship.js";
 export class Gameboard {
   constructor(coordinates) {
     this.ships = [];
+    this.missedShots = new Set();
 
     for (let i = 0; i < coordinates.length; i++) {
       const [start, end] = coordinates[i].split(" ");
@@ -62,5 +63,18 @@ export class Gameboard {
     }
 
     return code1 > code2 ? result.reverse() : result;
+  }
+
+  receiveAttack(coordinate) {
+    for (const shipObj of this.ships) {
+      const hit = shipObj.coords.indexOf(coordinate);
+      if (hit !== -1) {
+        shipObj.ship.hit();
+        return true;
+      }
+    }
+
+    this.missedShots.add(coordinate);
+    return false;
   }
 }
