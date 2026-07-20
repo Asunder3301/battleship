@@ -37,17 +37,11 @@ describe("Gameboard Initialization with Multiple Ships", () => {
     expect(gameboard).toEqual(
       expect.objectContaining({
         "ship-1": [
-          ["A1", "A2", "A3", "A4"], 
-          expect.objectContaining({ length: 4 })
+          ["A1", "A2", "A3", "A4"],
+          expect.objectContaining({ length: 4 }),
         ],
-        "ship-2": [
-          ["B2", "C2", "D2"], 
-          expect.objectContaining({ length: 3 })
-        ],
-        "ship-3": [
-          ["E5", "E5"],
-          expect.objectContaining({ length: 1 })
-        ],
+        "ship-2": [["B2", "C2", "D2"], expect.objectContaining({ length: 3 })],
+        "ship-3": [["E5", "E5"], expect.objectContaining({ length: 1 })],
       })
     );
 
