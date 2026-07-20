@@ -4,9 +4,9 @@ import { Ship } from "../src/modules/ship.js";
 //Mock the ship class
 jest.mock("../src/modules/ship.js", () => {
   return {
-    Ship: jest.fn().mockImplementation((length) => {
-      //Return object tracking passed length
-      return { length };
+    Ship: jest.fn().mockImplementation((length, damage) => {
+      // Return object tracking passed length
+      return { length, damage };
     }),
   };
 });
@@ -20,7 +20,7 @@ describe("Gameboard Initialization with Multiple Ships", () => {
     const coordinates = [
       "A1 A4", //Vertical: length 4
       "B2 D2", //Horizontal: length 3
-      "E5 E5", //Cell: length 1
+      "E5 E5", //Single Cell: length 1
     ];
 
     const gameboard = new Gameboard(coordinates);
@@ -34,11 +34,22 @@ describe("Gameboard Initialization with Multiple Ships", () => {
     expect(Ship).toHaveBeenNthCalledWith(3, 1);
 
     //Verify gameboard object structure
-    expect(gameboard).toEqual({
-      "ship-1": ["A1 A4", expect.objectContaining({ length: 4 })],
-      "ship-2": ["B2 D2", expect.objectContaining({ length: 3 })],
-      "ship-3": ["E5 E5", expect.objectContaining({ length: 1 })],
-    });
+    expect(gameboard).toEqual(
+      expect.objectContaining({
+        "ship-1": [
+          ["A1", "A2", "A3", "A4"], 
+          expect.objectContaining({ length: 4 })
+        ],
+        "ship-2": [
+          ["B2", "C2", "D2"], 
+          expect.objectContaining({ length: 3 })
+        ],
+        "ship-3": [
+          ["E5", "E5"],
+          expect.objectContaining({ length: 1 })
+        ],
+      })
+    );
 
     //Verify more than x ships do not exist
     expect(gameboard["ship-4"]).toBeUndefined();
