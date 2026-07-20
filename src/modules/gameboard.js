@@ -11,15 +11,19 @@ export class Gameboard {
         const length = Math.abs(start.charCodeAt(1) - end.charCodeAt(1)) + 1;
         const middle = this.getVerticleCoords(start, end);
 
-        this[`ship-${i + 1}`] = [[start, ...middle, end], new Ship(length)];
-        this.ships.push([`ship-${i + 1}`]);
+        this.ships.push({
+          coords: [start, ...middle, end],
+          ship: new Ship(length),
+        });
       } else if (start[1] === end[1]) {
         //Handle horizontal placements
         const length = Math.abs(start.charCodeAt(0) - end.charCodeAt(0)) + 1;
         const middle = this.getHorizontalCoords(start, end);
 
-        this[`ship-${i + 1}`] = [[start, ...middle, end], new Ship(length)];
-        this.ships.push([`ship-${i + 1}`]);
+        this.ships.push({
+          coords: [start, ...middle, end],
+          ship: new Ship(length),
+        });
       } else {
         alert("No diagonals allowed");
         return;
