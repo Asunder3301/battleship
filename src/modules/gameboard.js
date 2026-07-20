@@ -2,6 +2,8 @@ import { Ship } from "./ship.js";
 
 export class Gameboard {
   constructor(coordinates) {
+    this.ships = [];
+
     for (let i = 0; i < coordinates.length; i++) {
       const [start, end] = coordinates[i].split(" ");
       if (start[0] === end[0]) {
@@ -10,12 +12,14 @@ export class Gameboard {
         const middle = this.getVerticleCoords(start, end);
 
         this[`ship-${i + 1}`] = [[start, ...middle, end], new Ship(length)];
+        this.ships.push([`ship-${i + 1}`]);
       } else if (start[1] === end[1]) {
         //Handle horizontal placements
         const length = Math.abs(start.charCodeAt(0) - end.charCodeAt(0)) + 1;
         const middle = this.getHorizontalCoords(start, end);
 
         this[`ship-${i + 1}`] = [[start, ...middle, end], new Ship(length)];
+        this.ships.push([`ship-${i + 1}`]);
       } else {
         alert("No diagonals allowed");
         return;
