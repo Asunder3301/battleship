@@ -8,4 +8,12 @@ export class Ship {
   hit() {
     this.damage++;
   }
+
+  isSunk() {
+    if (this.damage === this.length) {
+      return true;
+    }
+
+    return false;
+  }
 }
