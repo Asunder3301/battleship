@@ -9,6 +9,6 @@ export class Ship {
   }
 
   isSunk() {
-    return this.length === this.damage;
+    return this.damage >= this.length;
   }
 }
