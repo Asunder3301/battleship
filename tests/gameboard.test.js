@@ -98,3 +98,42 @@ describe("Determine Whether a Ship Has Been Hit", () => {
     expect(gameboard.missedShots.has("F1")).toBeTruthy();
   });
 });
+
+describe("All Ships Sunk Condition", () => {
+  let gameboard;
+
+  beforeEach(() => {
+    //Setup a board
+    const coordinates = ["A1 A2", "C2 C5"];
+    gameboard = new Gameboard(coordinates);
+  });
+
+  test("no ships have been hit", () => {
+    expect(gameboard.allShipsSunk()).toBeFalsy();
+  });
+
+  test("returns false when only some ships are sunk", () => {
+    //Sink 2-cell ship
+    gameboard.receiveAttack("A1");
+    gameboard.receiveAttack("A2");
+
+    //Damaging but not sinking 4-cell ship
+    gameboard.receiveAttack("C3");
+
+    expect(gameboard.allShipsSunk()).toBeFalsy();
+  });
+
+  test("returns true when every ship is sunk", () => {
+    //Sink 2-cell ship
+    gameboard.receiveAttack("A1");
+    gameboard.receiveAttack("A2");
+
+    //Sink 4-cell ship
+    gameboard.receiveAttack("C2");
+    gameboard.receiveAttack("C3");
+    gameboard.receiveAttack("C4");
+    gameboard.receiveAttack("C5");
+
+    expect(gameboard.allShipsSunk()).toBeTruthy();
+  });
+});
