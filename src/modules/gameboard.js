@@ -10,7 +10,7 @@ export class Gameboard {
       if (start[0] === end[0]) {
         //Handle vertical placements
         const length = Math.abs(start.charCodeAt(1) - end.charCodeAt(1)) + 1;
-        const middle = this.getVerticleCoords(start, end);
+        const middle = this.getVerticalCoords(start, end);
 
         this.ships.push({
           coords: [start, ...middle, end],
@@ -32,7 +32,7 @@ export class Gameboard {
     }
   }
 
-  getVerticleCoords(start, end) {
+  getVerticalCoords(start, end) {
     const letter = start[0];
 
     const num1 = parseInt(start.slice(1), 10);
@@ -76,5 +76,9 @@ export class Gameboard {
 
     this.missedShots.add(coordinate);
     return false;
+  }
+
+  allShipsSunk() {
+    return this.ships.every((shipObj) => shipObj.ship.isSunk);
   }
 }
