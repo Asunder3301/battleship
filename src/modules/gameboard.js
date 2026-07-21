@@ -1,35 +1,10 @@
 import { Ship } from "./ship.js";
 
 export class Gameboard {
-  constructor(coordinates) {
+  constructor() {
     this.ships = [];
     this.missedShots = new Set();
-
-    for (let i = 0; i < coordinates.length; i++) {
-      const [start, end] = coordinates[i].split(" ");
-      if (start[0] === end[0]) {
-        //Handle vertical placements
-        const length = Math.abs(start.charCodeAt(1) - end.charCodeAt(1)) + 1;
-        const middle = this.getVerticalCoords(start, end);
-
-        this.ships.push({
-          coords: [start, ...middle, end],
-          ship: new Ship(length),
-        });
-      } else if (start[1] === end[1]) {
-        //Handle horizontal placements
-        const length = Math.abs(start.charCodeAt(0) - end.charCodeAt(0)) + 1;
-        const middle = this.getHorizontalCoords(start, end);
-
-        this.ships.push({
-          coords: [start, ...middle, end],
-          ship: new Ship(length),
-        });
-      } else {
-        alert("No diagonals allowed");
-        return;
-      }
-    }
+    this.successfulHits = new Set();
   }
 
   getVerticalCoords(start, end) {
@@ -79,6 +54,6 @@ export class Gameboard {
   }
 
   allShipsSunk() {
-    return this.ships.every((shipObj) => shipObj.ship.isSunk);
+    return this.ships.every((shipObj) => shipObj.ship.isSunk());
   }
 }
