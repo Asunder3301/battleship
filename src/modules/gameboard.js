@@ -7,37 +7,39 @@ export class Gameboard {
     this.successfulHits = new Set();
   }
 
-  getVerticalCoords(start, end) {
-    const letter = start[0];
+  generateCoordinates(start, end) {
+    //Get rows and columns
+    const r1 = start.charCodeAt(0) - 65;
+    const c1 = parseInt(start.slice(1), 10) - 1;
+    const r2 = end.charCodeAt(0) - 65;
+    const c2 = parseInt(end.slice(1), 10) - 1;
 
-    const num1 = parseInt(start.slice(1), 10);
-    const num2 = parseInt(end.slice(1), 10);
-
-    const min = Math.min(num1, num2);
-    const max = Math.max(num1, num2);
-    const result = [];
-
-    for (let i = min + 1; i < max; i++) {
-      result.push(`${letter}${i}`);
+    //Check for out of bounds
+    if([r1, c1, r2, c2].some(n => n < 0 || n > 9)) {
+      return null;
     }
 
-    return num1 > num2 ? result.reverse() : result;
-  }
-  getHorizontalCoords(start, end) {
-    const num = start.slice(1);
-    const code1 = start.charCodeAt(0);
-    const code2 = end.charCodeAt(0);
+    const coords = [];
+    //Horizontal placements
+    if (r1 === r1) {
+      const min = Math.min(c1, c2);
+      const max = Math.max(c1, c2);
 
-    const min = Math.min(code1, code2);
-    const max = Math.max(code1, code2);
-    const result = [];
+      for (let i = min; i <= max; i++) {
+        coords.push(`${String.fromCharCode(65 + r1)}${i + 1}`)
+      }
+    } else if (c1 === c2) { //Vertical placements
+      const min = Math.min(r1, r2);
+      const max = Math.max(r1, r2);
 
-    for (let i = min + 1; i < max; i++) {
-      const letter = String.fromCharCode(i);
-      result.push(`${letter}${num}`);
+      for (let i = min; i <= max; i++) {
+        coords.push(`${String.fromCharCode(65 + i + r1)}${c1}`)
+      }
+    } else {
+      return null;
     }
 
-    return code1 > code2 ? result.reverse() : result;
+    return coords;
   }
 
   receiveAttack(coordinate) {
