@@ -7,6 +7,24 @@ export class Gameboard {
     this.successfulHits = new Set();
   }
 
+  placeShip(start, end) {
+    const coords = this.generateCoordinates(start, end);
+    if (!coords) {
+      return false;
+    }
+
+    //Check for overlaps
+    for (const shipObj of this.ships) {
+      if (coords.some((n) => shipObj.coords.includes(n))) {
+        return false;
+      }
+    }
+
+    const ship = new Ship(coords.length);
+    this.ship.push({ coords, ship });
+    return true;
+  }
+
   generateCoordinates(start, end) {
     //Get rows and columns
     const r1 = start.charCodeAt(0) - 65;
@@ -15,7 +33,7 @@ export class Gameboard {
     const c2 = parseInt(end.slice(1), 10) - 1;
 
     //Check for out of bounds
-    if([r1, c1, r2, c2].some(n => n < 0 || n > 9)) {
+    if ([r1, c1, r2, c2].some((n) => n < 0 || n > 9)) {
       return null;
     }
 
@@ -26,14 +44,15 @@ export class Gameboard {
       const max = Math.max(c1, c2);
 
       for (let i = min; i <= max; i++) {
-        coords.push(`${String.fromCharCode(65 + r1)}${i + 1}`)
+        coords.push(`${String.fromCharCode(65 + r1)}${i + 1}`);
       }
-    } else if (c1 === c2) { //Vertical placements
+    } else if (c1 === c2) {
+      //Vertical placements
       const min = Math.min(r1, r2);
       const max = Math.max(r1, r2);
 
       for (let i = min; i <= max; i++) {
-        coords.push(`${String.fromCharCode(65 + i + r1)}${c1}`)
+        coords.push(`${String.fromCharCode(65 + i + r1)}${c1}`);
       }
     } else {
       return null;
