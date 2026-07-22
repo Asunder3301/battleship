@@ -52,7 +52,7 @@ export class Gameboard {
       const max = Math.max(r1, r2);
 
       for (let i = min; i <= max; i++) {
-        coords.push(`${String.fromCharCode(65 + i + r1)}${c1}`);
+        coords.push(`${String.fromCharCode(65 + i)}${c1 + 1}`);
       }
     } else {
       return null;
