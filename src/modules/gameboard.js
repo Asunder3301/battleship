@@ -21,7 +21,7 @@ export class Gameboard {
     }
 
     const ship = new Ship(coords.length);
-    this.ship.push({ coords, ship });
+    this.ships.push({ coords, ship });
     return true;
   }
 
@@ -39,7 +39,7 @@ export class Gameboard {
 
     const coords = [];
     //Horizontal placements
-    if (r1 === r1) {
+    if (r1 === r2) {
       const min = Math.min(c1, c2);
       const max = Math.max(c1, c2);
 
