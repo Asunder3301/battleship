@@ -88,4 +88,28 @@ export class Gameboard {
 
     return this.ships.every((shipObj) => shipObj.ship.isSunk());
   }
+
+  placeRandomFleet() {
+    this.ships = [];
+    const fleetSizes = [2, 3, 3, 4, 5];
+
+    fleetSizes.forEach((length) => {
+      let placed = false;
+      while (!placed) {
+        const isHorizontal = Math.random() < 0.5;
+        const rowCode = Math.floor(Math.random() * 10) + 65;
+        const colNum = Math.floor(Math.random() * 10) + 1;
+        const start = `${String.fromCharCode(rowCode)}${colNum}`;
+
+        let end;
+        if (isHorizontal) {
+          end = `${String.fromCharCode(rowCode)}${colNum + length - 1}`;
+        } else {
+          end = `${String.fromCharCode(rowCode + length - 1)}${colNum}`;
+        }
+
+        placed = this.placeShip(start, end);
+      }
+    });
+  }
 }
