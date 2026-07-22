@@ -1,7 +1,9 @@
 import { Gameboard } from "./gameboard.js";
 
 export class Player {
-  constructor(coordinates) {
-    this.board = new Gameboard(coordinates);
+  constructor(type = "real") {
+    this.type = type;
+    this.board = new Gameboard();
+    this.possibleMoves = [];
   }
 }
