@@ -22,7 +22,7 @@ export class App {
     //Top left empty corner cell
     const corner = document.createElement("div");
     corner.classList.add("cell");
-    corner.classList.add("label")
+    corner.classList.add("label");
     element.appendChild(corner);
 
     //Column headers (A-J)
@@ -51,7 +51,7 @@ export class App {
 
         //Update cells to reflect game status
         const hasShip = board.ships.some((shipObj) =>
-          shipObj.coord.includes(coord)
+          shipObj.coords.includes(coord)
         );
         if (hasShip && !isHidden) {
           cell.classList.add("ship");
