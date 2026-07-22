@@ -15,4 +15,14 @@ export class Player {
       }
     }
   }
+
+  generateComputerMove() {
+    if (this.possibleMoves.length === 0) {
+      return null;
+    }
+
+    //Return a random space in possible moves
+    const index = Math.floor(Math.random() * this.possibleMoves.length);
+    return this.possibleMoves.splice(index, 1)[0];
+  }
 }
