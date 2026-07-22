@@ -21,13 +21,15 @@ export class App {
 
     //Top left empty corner cell
     const corner = document.createElement("div");
-    corner.classList.add("cell label");
+    corner.classList.add("cell");
+    corner.classList.add("label")
     element.appendChild(corner);
 
     //Column headers (A-J)
     for (let c = 0; c < 10; c++) {
       const header = document.createElement("div");
-      header.classList.add("cell label");
+      header.classList.add("cell");
+      header.classList.add("label");
       header.textContent = String.fromCharCode(65 + c);
       element.appendChild(header);
     }
@@ -35,7 +37,8 @@ export class App {
     //Row headers (1-10)
     for (let r = 1; r <= 10; r++) {
       const header = document.createElement("div");
-      header.classList.add("cell label");
+      header.classList.add("cell");
+      header.classList.add("label");
       header.textContent = r;
       element.appendChild(header);
 
