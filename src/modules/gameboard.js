@@ -62,7 +62,10 @@ export class Gameboard {
   }
 
   receiveAttack(coordinate) {
-    if (this.missedShots.has(coordinate) || this.successfulHits.has(coordinate)) {
+    if (
+      this.missedShots.has(coordinate) ||
+      this.successfulHits.has(coordinate)
+    ) {
       return "Invalid";
     }
 
@@ -79,6 +82,10 @@ export class Gameboard {
   }
 
   allShipsSunk() {
+    if (this.ships.length === 0) {
+      return false;
+    }
+
     return this.ships.every((shipObj) => shipObj.ship.isSunk());
   }
 }
