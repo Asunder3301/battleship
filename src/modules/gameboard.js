@@ -62,11 +62,15 @@ export class Gameboard {
   }
 
   receiveAttack(coordinate) {
+    if (this.missedShots.has(coordinate) || this.successfulHits.has(coordinate)) {
+      return "Invalid";
+    }
+
     for (const shipObj of this.ships) {
-      const hit = shipObj.coords.indexOf(coordinate);
-      if (hit !== -1) {
+      if (shipObj.coords.includes(coordinate)) {
         shipObj.ship.hit();
-        return true;
+        this.successfulHits.add(coordinate);
+        return "Hit";
       }
     }
 
