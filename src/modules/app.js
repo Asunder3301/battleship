@@ -15,4 +15,57 @@ export class App {
     gameStatus = false;
     statusElement.textContent = "Click `Start Game` when you are ready!";
   }
+
+  renderGrid(element, board, isHidden) {
+    element.textContent = "";
+
+    //Top left empty corner cell
+    const corner = document.createElement("div");
+    corner.classList.add("cell label");
+    element.appendChild(corner);
+
+    //Column headers (A-J)
+    for (let c = 0; c < 10; c++) {
+      const header = document.createElement("div");
+      header.classList.add("cell label");
+      header.textContent = String.fromCharCode(65 + c);
+      element.appendChild(header);
+    }
+
+    //Row headers (1-10)
+    for (let r = 1; r <= 10; r++) {
+      const header = document.createElement("div");
+      header.classList.add("cell label");
+      header.textContent = r;
+      element.appendChild(header);
+
+      //Grid cells
+      for (let c = 0; c < 10; c++) {
+        const coord = `${String.fromCharCode(65 + c)}${r}`;
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.dataset.coord = coord;
+
+        //Update cells to reflect game status
+        const hasShip = board.ships.some((shipObj) =>
+          shipObj.coord.includes(coord)
+        );
+        if (hasShip && !isHidden) {
+          cell.classList.add("ship");
+        }
+
+        if (board.successfulHits.has(coord)) {
+          cell.classList.add("hit");
+        } else if (board.missedShots.has(coord)) {
+          cell.classList.add("miss");
+        }
+
+        if (isHidden) {
+          cell.classList.add("play-cell");
+        }
+
+        element.appendChild(cell);
+      }
+    }
+  }
 }
