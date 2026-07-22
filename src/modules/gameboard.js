@@ -78,7 +78,7 @@ export class Gameboard {
     }
 
     this.missedShots.add(coordinate);
-    return false;
+    return "Miss";
   }
 
   allShipsSunk() {
