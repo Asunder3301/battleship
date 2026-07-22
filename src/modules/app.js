@@ -86,4 +86,20 @@ export class App {
     //Wait for computer to respond
     setTimeout(this.handleComputerTurn, 600);
   }
+
+  handleComputerTurn(player, computer, homeBoard, statusElement, gameStatus) {
+    if (!gameStatus) return;
+
+    const target = computer.generateComputerMove();
+    player.board.receiveAttack(target);
+
+    this.renderGrid(homeBoard, player.board, false);
+
+    if (player.board.allShipsSunk()) {
+      statusElement.textContent = "You Lose";
+      return;
+    }
+
+    statusElement.textContent = "Your turn. Sleect a grid coordinate to attack";
+  }
 }
