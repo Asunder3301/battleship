@@ -1,16 +1,18 @@
 import { Gameboard } from "../src/modules/gameboard.js";
 import { Ship } from "../src/modules/ship.js";
 
-//Mock the ship class
+//Mock the Ship class
 jest.mock("../src/modules/ship.js", () => {
   return {
     Ship: jest.fn().mockImplementation((length) => {
-      // Return object tracking passed length
       return {
         length,
         damage: 0,
         hit: jest.fn().mockImplementation(function () {
           this.damage += 1;
+        }),
+        isSunk: jest.fn().mockImplementation(function () {
+          return this.damage >= this.length;
         }),
       };
     }),
@@ -23,12 +25,10 @@ describe("Gameboard Initialization with Multiple Ships", () => {
   });
 
   test("initializes with correct number of ships, coordinates, and correct lengths", () => {
-    const coordinates = [
-      "A1 A4", //Vertical: length 4
-      "B2 D2", //Horizontal: length 3
-    ];
-
-    const gameboard = new Gameboard(coordinates);
+    const gameboard = new Gameboard();
+    
+    gameboard.placeShip("A1", "A4"); // Horizontal: length 4
+    gameboard.placeShip("B2", "D2"); // Vertical: length 3
 
     //Verify number of ships created
     expect(Ship).toHaveBeenCalledTimes(2);
@@ -52,50 +52,41 @@ describe("Gameboard Initialization with Multiple Ships", () => {
 });
 
 describe("Determine Whether a Ship Has Been Hit", () => {
+  let gameboard;
+
   beforeEach(() => {
     jest.clearAllMocks();
+    gameboard = new Gameboard();
+    gameboard.placeShip("A1", "A4");
+    gameboard.placeShip("B2", "D2");
   });
 
-  const ships = [
-    "A1 A4", //Vertical: length 4
-    "B2 D2", //Horizontal: length 3
-  ];
-
   test("successful attacks on differently orientated and sized ships", () => {
-    const gameboard = new Gameboard(ships);
-    const shots = ["A1", "C2"];
+    // Verify hit response
+    expect(gameboard.receiveAttack("A1")).toBe("Hit");
+    expect(gameboard.receiveAttack("C2")).toBe("Hit");
 
-    //Verify successful attacks
-    shots.forEach((shot) => {
-      expect(gameboard.receiveAttack(shot)).toBeTruthy();
-    });
-
-    //Verify ship state change
+    //Verify ship state changes
     expect(gameboard.ships[0].ship.damage).toBe(1);
     expect(gameboard.ships[1].ship.damage).toBe(1);
 
-    //Verify successful shots are not tracked
-    expect(gameboard.missedShots.has("A1")).toBeFalsy();
+    //Verify hit shots are not added to missed shots
+    expect(gameboard.missedShots.has("A1")).toBe(false);
+    expect(gameboard.successfulHits.has("A1")).toBe(true);
   });
 
   test("unsuccessful attacks on differently orientated and sized ships", () => {
-    const gameboard = new Gameboard(ships);
-    const shots = ["F1", "H10"];
-
-    //Verify unsuccessful attacks
-    shots.forEach((shot) => {
-      expect(gameboard.receiveAttack(shot)).toBeFalsy();
-    });
+    // Verify miss response
+    expect(gameboard.receiveAttack("F1")).toBe("Miss");
+    expect(gameboard.receiveAttack("H10")).toBe("Miss");
 
     //Verify ship state did not change
     expect(gameboard.ships[0].ship.damage).toBe(0);
     expect(gameboard.ships[1].ship.damage).toBe(0);
 
-    //Check the total amount of missed shots
+    //Check amount of missed shots
     expect(gameboard.missedShots.size).toBe(2);
-
-    //Verify unsuccessful shots are tracked
-    expect(gameboard.missedShots.has("F1")).toBeTruthy();
+    expect(gameboard.missedShots.has("F1")).toBe(true);
   });
 });
 
@@ -103,13 +94,13 @@ describe("All Ships Sunk Condition", () => {
   let gameboard;
 
   beforeEach(() => {
-    //Setup a board
-    const coordinates = ["A1 A2", "C2 C5"];
-    gameboard = new Gameboard(coordinates);
+    gameboard = new Gameboard();
+    gameboard.placeShip("A1", "A2");
+    gameboard.placeShip("C2", "C5");
   });
 
   test("no ships have been hit", () => {
-    expect(gameboard.allShipsSunk()).toBeFalsy();
+    expect(gameboard.allShipsSunk()).toBe(false);
   });
 
   test("returns false when only some ships are sunk", () => {
@@ -120,7 +111,7 @@ describe("All Ships Sunk Condition", () => {
     //Damaging but not sinking 4-cell ship
     gameboard.receiveAttack("C3");
 
-    expect(gameboard.allShipsSunk()).toBeFalsy();
+    expect(gameboard.allShipsSunk()).toBe(false);
   });
 
   test("returns true when every ship is sunk", () => {
@@ -134,6 +125,6 @@ describe("All Ships Sunk Condition", () => {
     gameboard.receiveAttack("C4");
     gameboard.receiveAttack("C5");
 
-    expect(gameboard.allShipsSunk()).toBeTruthy();
+    expect(gameboard.allShipsSunk()).toBe(true);
   });
 });
