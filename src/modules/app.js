@@ -101,19 +101,20 @@ export class App {
     setTimeout(() => this.handleComputerTurn(), 600);
   }
 
-  handleComputerTurn(player, computer, homeBoard, statusElement, gameStatus) {
-    if (!gameStatus) return;
+  handleComputerTurn() {
+    const target = this.computer.generateComputerMove();
+    if (!target) return;
 
-    const target = computer.generateComputerMove();
-    player.board.receiveAttack(target);
+    this.player.board.receiveAttack(target);
+    this.renderGrid(this.homeElement, this.player.board, false);
 
-    this.renderGrid(homeBoard, player.board, false);
-
-    if (player.board.allShipsSunk()) {
-      statusElement.textContent = "You Lose";
+    if (this.player.board.allShipsSunk()) {
+      this.statusElement.textContent = "You Lose";
+      this.gameActive = false;
       return;
     }
 
-    statusElement.textContent = "Your turn. Sleect a grid coordinate to attack";
+    this.statusElement.textContent = "Your turn. Sleect a grid coordinate to attack";
+    this.gameActive = true;
   }
 }
