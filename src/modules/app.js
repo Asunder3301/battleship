@@ -21,7 +21,7 @@ export class App {
     this.renderGrid(homeElement, this.player.board, false);
     this.renderGrid(attackElement, this.computer.board, true);
 
-    this.gameStatus = false;
+    this.gameStatus = true;
     statusElement.textContent = "Click `Start Game` when you are ready!";
   }
 
