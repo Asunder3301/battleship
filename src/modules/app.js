@@ -23,6 +23,8 @@ export class App {
 
     this.gameStatus = true;
     statusElement.textContent = "Click `Start Game` when you are ready!";
+
+    this.attackListeners();
   }
 
   renderGrid(element, board, isHidden) {
@@ -127,5 +129,7 @@ export class App {
     this.statusElement.textContent =
       "Your turn. Sleect a grid coordinate to attack";
     this.gameActive = true;
+
+    this.attackListeners();
   }
 }
