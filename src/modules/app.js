@@ -1,18 +1,27 @@
 import { Player } from "./player.js";
 
 export class App {
-  startGame(player, computer, gameStatus, statusElement, home, attack) {
-    player = new Player("real");
-    computer = new Player("computer");
+  constructor() {
+    this.player = null;
+    this.computer = null;
+    this.gameActive = null;
+    this.homeElement = null;
+    this.attackElement = null;
+    this.statusElement = null;
+  }
+
+  startGame(statusElement, homeElement, attackElement) {
+    this.player = new Player("real");
+    this.computer = new Player("computer");
 
     //Set up random fleet layout
-    player.board.placeRandomFleet();
-    computer.board.placeRandomFleet();
+    this.player.board.placeRandomFleet();
+    this.computer.board.placeRandomFleet();
 
-    this.renderGrid(home, player.board, false);
-    this.renderGrid(attack, computer.board, true);
+    this.renderGrid(homeElement, this.player.board, false);
+    this.renderGrid(attackElement, this.computer.board, true);
 
-    gameStatus = false;
+    this.gameStatus = false;
     statusElement.textContent = "Click `Start Game` when you are ready!";
   }
 
