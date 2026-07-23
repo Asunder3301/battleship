@@ -81,22 +81,24 @@ export class App {
     }
   }
 
-  handlePlayerTurn(coord, computer, attackBoard, statusElement, gameStatus) {
-    if (!gameStatus) return;
+  handlePlayerTurn(coord) {
+    if (!this.gameStatus) return;
 
-    const result = computer.board.receiveAttack(coord);
+    const result = this.computer.board.receiveAttack(coord);
     if (result === "Invalid") return;
 
-    this.renderGrid(attackBoard, computer.board, true);
+    this.renderGrid(this.attackElement, this.computer.board, true);
 
-    if (computer.board.allShipsSunk()) {
-      statusElement.textContent = "You Win!";
+    if (this.computer.board.allShipsSunk()) {
+      this.statusElement.textContent = "You Win!";
+      this.gameActive = false;
       return;
     }
 
-    statusElement.textContent = "Enemy turn";
+    this.statusElement.textContent = "Enemy turn";
+    this.gameActive = false;
     //Wait for computer to respond
-    setTimeout(this.handleComputerTurn, 600);
+    setTimeout(() => this.handleComputerTurn(), 600);
   }
 
   handleComputerTurn(player, computer, homeBoard, statusElement, gameStatus) {
