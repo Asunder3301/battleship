@@ -14,6 +14,10 @@ export class App {
     this.player = new Player("real");
     this.computer = new Player("computer");
 
+    this.statusElement = statusElement;
+    this.homeElement = homeElement;
+    this.attackElement = attackElement;
+
     //Set up random fleet layout
     this.player.board.placeRandomFleet();
     this.computer.board.placeRandomFleet();
