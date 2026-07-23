@@ -81,6 +81,16 @@ export class App {
     }
   }
 
+  attackListeners() {
+    this.attackElement.addEventListener("click", (event) => {
+      const cell = event.target;
+      if (!cell.classList.contains("play-cell") || !this.gameActive) return;
+
+      const coord = cell.dataset.coord;
+      this.handlePlayerTurn(coord);
+    });
+  }
+
   handlePlayerTurn(coord) {
     if (!this.gameStatus) return;
 
@@ -114,7 +124,8 @@ export class App {
       return;
     }
 
-    this.statusElement.textContent = "Your turn. Sleect a grid coordinate to attack";
+    this.statusElement.textContent =
+      "Your turn. Sleect a grid coordinate to attack";
     this.gameActive = true;
   }
 }
